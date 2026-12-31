@@ -43,6 +43,8 @@ public sealed class Business : Entity
         ArgumentException.ThrowIfNullOrWhiteSpace(state);
         ArgumentException.ThrowIfNullOrWhiteSpace(zipCode);
         ArgumentException.ThrowIfNullOrWhiteSpace(country);
+        if (salesTaxRate is < 0m or > 1m)
+            throw new ArgumentOutOfRangeException(nameof(salesTaxRate));
         
 
         LegalName = legalName.Trim();

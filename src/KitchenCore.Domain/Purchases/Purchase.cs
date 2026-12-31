@@ -31,6 +31,12 @@ public sealed class Purchase : AuditableEntity
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(vendorId);
         ArgumentException.ThrowIfNullOrWhiteSpace(invoiceNumber);
 
+        if (salesTax is < 0m)
+            throw new ArgumentOutOfRangeException(nameof(salesTax));
+        if (fuelCharge is < 0m)
+            throw new ArgumentOutOfRangeException(nameof(fuelCharge));
+        if (invoiceTotal is < 0m)
+            throw new ArgumentOutOfRangeException(nameof(invoiceTotal));
 
         VendorId = vendorId;
         InvoiceNumber = invoiceNumber;

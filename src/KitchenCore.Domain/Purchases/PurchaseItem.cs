@@ -29,7 +29,7 @@ public sealed class PurchaseItem : Entity
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(vendorItemId);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(purchaseUnitId);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(quantity);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(extendedCost);
+        ArgumentOutOfRangeException.ThrowIfNegative(extendedCost);
 
         PurchaseId = purchaseId; 
         VendorItemId = vendorItemId;

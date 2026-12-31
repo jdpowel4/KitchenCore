@@ -17,11 +17,10 @@ public sealed class Unit : Entity
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
         ArgumentException.ThrowIfNullOrWhiteSpace(abbreviation);
-
-        if (factor is <= 0)
-        {
+        if (!Enum.IsDefined(category))
+            throw new ArgumentOutOfRangeException(nameof(category));
+        if (factor is <= 0m)
             throw new ArgumentOutOfRangeException(nameof(factor), "A conversion factor must be greater than zero.");
-        }
 
         Name = name.Trim();
         Abbreviation = abbreviation.Trim();

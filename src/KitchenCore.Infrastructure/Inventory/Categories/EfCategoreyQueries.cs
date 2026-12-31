@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KitchenCore.Infrastructure.Inventory.Categories;
 
-public sealed class EfCategoreyQueries(KitchenCoreDbContext dbContext) : ICategoreyQueries
+public sealed class EfCategoryQueries(KitchenCoreDbContext dbContext) : ICategoryQueries
 {
     public async Task<IReadOnlyList<InventoryCategory>> GetAllAsync(CancellationToken cancellationToken = default)
     {

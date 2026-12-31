@@ -10,8 +10,8 @@ public sealed class InventoryLot : AuditableEntity
     public int? PurchaseItemId { get; private set; }
     public int? InventoryLocationId { get; private set; }
 
-    public decimal OriginalBaseQty { get; private set; }
-    public decimal RemainingBaseQty { get; private set; }
+    public decimal OriginalBaseQuantity { get; private set; }
+    public decimal RemainingBaseQuantity { get; private set; }
     public decimal BaseUnitCost { get; private set; }
 
     public InventoryEvent Event { get; private set; } = null!;
@@ -37,15 +37,15 @@ public sealed class InventoryLot : AuditableEntity
         if (inventoryLocationId.HasValue && inventoryLocationId.Value <= 0)
             throw new ArgumentOutOfRangeException(nameof(inventoryLocationId));
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(originalBaseQty);
-        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(baseUnitCost);
+        ArgumentOutOfRangeException.ThrowIfNegative(baseUnitCost);
 
         EventId = eventId;
         InventoryItemId = inventoryItemId;
         PurchaseItemId = purchaseItemId;
         InventoryLocationId = inventoryLocationId;
 
-        OriginalBaseQty = originalBaseQty;
-        RemainingBaseQty = originalBaseQty;
+        OriginalBaseQuantity = originalBaseQty;
+        RemainingBaseQuantity = originalBaseQty;
         BaseUnitCost = baseUnitCost;
     }
 

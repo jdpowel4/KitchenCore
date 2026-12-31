@@ -28,9 +28,5 @@ public sealed class ItemConfiguration : IEntityTypeConfiguration<Item>
             .IsRequired();
         builder.Property(x => x.IsActive)
             .IsRequired();
-        builder.Property(x => x.CreatedAt)
-            .IsRequired();
-        builder.Property(x => x.UpdatedAt)
-            .IsRequired();
     }
 }

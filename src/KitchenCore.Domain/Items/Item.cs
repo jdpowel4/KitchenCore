@@ -12,7 +12,7 @@ public sealed class Item : AuditableEntity
     
     public Item(string name, ItemType itemType, string? sku = null, string? description = null)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(Name);
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
 
         if (!Enum.IsDefined(itemType))
         {

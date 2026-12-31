@@ -15,7 +15,7 @@ public sealed class PurchaseItemConfigure : IEntityTypeConfiguration<PurchaseIte
         builder.Property(pi => pi.Quantity)
             .HasPrecision(18, 6);
         builder.Property(pi => pi.ExtendedCost)
-            .HasPrecision(18, 6);
+            .HasPrecision(12, 2);
         builder.Property(pi => pi.CountUnitCost)
             .HasPrecision(25, 12);
         

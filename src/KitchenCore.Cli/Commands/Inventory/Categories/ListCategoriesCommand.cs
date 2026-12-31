@@ -2,7 +2,7 @@ using KitchenCore.Application.Inventory.Categories;
 
 namespace KitchenCore.Cli.Commands.Inventory.Categories;
 
-public sealed class ListCategoriesCommand(ICategoreyQueries categoreyQueries)
+public sealed class ListCategoriesCommand(ICategoryQueries categoreyQueries)
 {
     public async Task ExecuteAsync(CancellationToken cancellationToken = default)
     {

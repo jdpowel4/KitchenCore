@@ -17,6 +17,81 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
+            modelBuilder.Entity("KitchenCore.Domain.Business.Business", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Address")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Address2")
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("City")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Country")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("DbaName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(254)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LegalName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LogoPath")
+                        .HasMaxLength(500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal?>("SalesTaxRate")
+                        .HasPrecision(9, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("State")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Website")
+                        .HasMaxLength(2048)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ZipCode")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Business", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Business_SalesTaxRate", "\"SalesTaxRate\" IS NULL OR (\"SalesTaxRate\" >= 0 AND \"SalesTaxRate\" <= 1)");
+                        });
+                });
+
             modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryCategory", b =>
                 {
                     b.Property<int>("Id")
@@ -39,6 +114,42 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                     b.HasIndex("ParentId");
 
                     b.ToTable("InventoryCategories", (string)null);
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryEvent", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EventType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("PurchaseId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("RecipeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PurchaseId");
+
+                    b.HasIndex("RecipeId");
+
+                    b.ToTable("InventoryEvents", (string)null);
                 });
 
             modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryItem", b =>
@@ -97,6 +208,101 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.ToTable("InventoryLocations", (string)null);
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryLot", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("BaseUnitCost")
+                        .HasPrecision(25, 20)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EventId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("InventoryItemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("InventoryLocationId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("OriginalBaseQuantity")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("PurchaseItemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("RemainingBaseQuantity")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.HasIndex("InventoryItemId");
+
+                    b.HasIndex("InventoryLocationId");
+
+                    b.HasIndex("PurchaseItemId");
+
+                    b.ToTable("InventoryLots", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_InventoryLots_BaseUnitCost", "\"BaseUnitCost\" > 0");
+
+                            t.HasCheckConstraint("CK_InventoryLots_OriginalBaseQuantity", "\"OriginalBaseQuantity\" > 0");
+
+                            t.HasCheckConstraint("CK_InventoryLots_RemainingBaseQuantity", "\"RemainingBaseQuantity\" >= 0 AND \"RemainingBaseQuantity\" <= \"OriginalBaseQuantity\"");
+                        });
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EventId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("LotId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("QuantityChanged")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TransactionType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.HasIndex("LotId");
+
+                    b.ToTable("InventoryTransactions", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_InventoryTransactions_QuantityChanged", "\"QuantityChanged\" != 0");
+                        });
                 });
 
             modelBuilder.Entity("KitchenCore.Domain.Items.Item", b =>
@@ -188,7 +394,14 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                     b.HasIndex("VendorId", "InvoiceNumber")
                         .IsUnique();
 
-                    b.ToTable("Purchases", (string)null);
+                    b.ToTable("Purchases", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Purchases_FuelCharge", "\"FuelCharge\" IS NULL OR \"FuelCharge\" >= 0");
+
+                            t.HasCheckConstraint("CK_Purchases_InvoiceTotal", "\"InvoiceTotal\" >= 0");
+
+                            t.HasCheckConstraint("CK_Purchases_SalesTax", "\"SalesTax\" IS NULL OR \"SalesTax\" >= 0");
+                        });
                 });
 
             modelBuilder.Entity("KitchenCore.Domain.Purchases.PurchaseItem", b =>
@@ -202,7 +415,7 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<decimal>("ExtendedCost")
-                        .HasPrecision(18, 6)
+                        .HasPrecision(12, 2)
                         .HasColumnType("TEXT");
 
                     b.Property<int>("PurchaseId")
@@ -229,6 +442,141 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                     b.ToTable("PurchaseItems", (string)null);
                 });
 
+            modelBuilder.Entity("KitchenCore.Domain.Recipes.Recipe", b =>
+                {
+                    b.Property<int>("ItemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("CategoryId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(2500)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsLocked")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("ServingQuantity")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ServingUnitId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("YieldQuantity")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("YieldUnitId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("ItemId");
+
+                    b.HasIndex("CategoryId");
+
+                    b.HasIndex("ServingUnitId");
+
+                    b.HasIndex("YieldUnitId");
+
+                    b.ToTable("Recipes", (string)null);
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Recipes.RecipeCategory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT")
+                        .UseCollation("NOCASE");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("RecipeCategories", (string)null);
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Recipes.RecipeComponent", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("ItemId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PostInstructions")
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PreInstructions")
+                        .HasMaxLength(2000)
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("Quantity")
+                        .HasPrecision(18, 6)
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("SortOrder")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UnitId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("UnitId");
+
+                    b.ToTable("RecipeComponents", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_RecipeComponents_Quantity", "\"Quantity\" >= 0");
+
+                            t.HasCheckConstraint("CK_RecipeComponents_SortOrder", "\"SortOrder\" IS NULL OR \"SortOrder\" >= 0");
+                        });
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Recipes.RecipeTag", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT")
+                        .UseCollation("NOCASE");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("RecipeTags", (string)null);
+                });
+
             modelBuilder.Entity("KitchenCore.Domain.Units.Unit", b =>
                 {
                     b.Property<int>("Id")
@@ -238,10 +586,13 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                     b.Property<string>("Abbreviation")
                         .IsRequired()
                         .HasMaxLength(15)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("TEXT")
+                        .UseCollation("NOCASE");
 
-                    b.Property<int>("Category")
-                        .HasColumnType("INTEGER");
+                    b.Property<string>("Category")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
 
                     b.Property<decimal?>("Factor")
                         .HasPrecision(25, 20)
@@ -250,11 +601,23 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(50)
-                        .HasColumnType("TEXT");
+                        .HasColumnType("TEXT")
+                        .UseCollation("NOCASE");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Units", (string)null);
+                    b.HasIndex("Abbreviation")
+                        .IsUnique();
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Units", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Units_Category", "\"Category\" IN ('Weight', 'Volume', 'Count')");
+
+                            t.HasCheckConstraint("CK_Units_Factor", "\"Factor\" IS NULL OR \"Factor\" > 0");
+                        });
                 });
 
             modelBuilder.Entity("KitchenCore.Domain.Vendors.Vendor", b =>
@@ -420,6 +783,21 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                         });
                 });
 
+            modelBuilder.Entity("RecipeTagAssignments", b =>
+                {
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("RecipeTagId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RecipeId", "RecipeTagId");
+
+                    b.HasIndex("RecipeTagId");
+
+                    b.ToTable("RecipeTagAssignments", (string)null);
+                });
+
             modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryCategory", b =>
                 {
                     b.HasOne("KitchenCore.Domain.Inventory.InventoryCategory", "Parent")
@@ -428,6 +806,23 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryEvent", b =>
+                {
+                    b.HasOne("KitchenCore.Domain.Purchases.Purchase", "Purchase")
+                        .WithMany()
+                        .HasForeignKey("PurchaseId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("KitchenCore.Domain.Recipes.Recipe", "Recipe")
+                        .WithMany()
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Purchase");
+
+                    b.Navigation("Recipe");
                 });
 
             modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryItem", b =>
@@ -462,6 +857,58 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                     b.Navigation("Item");
 
                     b.Navigation("Location");
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryLot", b =>
+                {
+                    b.HasOne("KitchenCore.Domain.Inventory.InventoryEvent", "Event")
+                        .WithMany("Lots")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("KitchenCore.Domain.Inventory.InventoryItem", "InventoryItem")
+                        .WithMany()
+                        .HasForeignKey("InventoryItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("KitchenCore.Domain.Inventory.InventoryLocation", "Location")
+                        .WithMany()
+                        .HasForeignKey("InventoryLocationId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("KitchenCore.Domain.Purchases.PurchaseItem", "PurchaseItem")
+                        .WithMany()
+                        .HasForeignKey("PurchaseItemId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Event");
+
+                    b.Navigation("InventoryItem");
+
+                    b.Navigation("Location");
+
+                    b.Navigation("PurchaseItem");
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryTransaction", b =>
+                {
+                    b.HasOne("KitchenCore.Domain.Inventory.InventoryEvent", "Event")
+                        .WithMany("Transactions")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("KitchenCore.Domain.Inventory.InventoryLot", "Lot")
+                        .WithMany("Transactions")
+                        .HasForeignKey("LotId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("Lot");
                 });
 
             modelBuilder.Entity("KitchenCore.Domain.Purchases.Purchase", b =>
@@ -500,6 +947,67 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                     b.Navigation("PurchaseUnit");
 
                     b.Navigation("VendorItem");
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Recipes.Recipe", b =>
+                {
+                    b.HasOne("KitchenCore.Domain.Recipes.RecipeCategory", "Category")
+                        .WithMany("Recipes")
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("KitchenCore.Domain.Items.Item", "Item")
+                        .WithOne()
+                        .HasForeignKey("KitchenCore.Domain.Recipes.Recipe", "ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("KitchenCore.Domain.Units.Unit", "ServingUnit")
+                        .WithMany()
+                        .HasForeignKey("ServingUnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("KitchenCore.Domain.Units.Unit", "YieldUnit")
+                        .WithMany()
+                        .HasForeignKey("YieldUnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Category");
+
+                    b.Navigation("Item");
+
+                    b.Navigation("ServingUnit");
+
+                    b.Navigation("YieldUnit");
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Recipes.RecipeComponent", b =>
+                {
+                    b.HasOne("KitchenCore.Domain.Items.Item", "Item")
+                        .WithMany()
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("KitchenCore.Domain.Recipes.Recipe", "Recipe")
+                        .WithMany("Components")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("KitchenCore.Domain.Units.Unit", "Unit")
+                        .WithMany()
+                        .HasForeignKey("UnitId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Item");
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("Unit");
                 });
 
             modelBuilder.Entity("KitchenCore.Domain.Vendors.VendorContact", b =>
@@ -566,14 +1074,51 @@ namespace KitchenCore.Infrastructure.Persistence.Migrations
                     b.Navigation("VendorItem");
                 });
 
+            modelBuilder.Entity("RecipeTagAssignments", b =>
+                {
+                    b.HasOne("KitchenCore.Domain.Recipes.Recipe", null)
+                        .WithMany()
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("KitchenCore.Domain.Recipes.RecipeTag", null)
+                        .WithMany()
+                        .HasForeignKey("RecipeTagId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryCategory", b =>
                 {
                     b.Navigation("Children");
                 });
 
+            modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryEvent", b =>
+                {
+                    b.Navigation("Lots");
+
+                    b.Navigation("Transactions");
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Inventory.InventoryLot", b =>
+                {
+                    b.Navigation("Transactions");
+                });
+
             modelBuilder.Entity("KitchenCore.Domain.Purchases.Purchase", b =>
                 {
                     b.Navigation("Items");
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Recipes.Recipe", b =>
+                {
+                    b.Navigation("Components");
+                });
+
+            modelBuilder.Entity("KitchenCore.Domain.Recipes.RecipeCategory", b =>
+                {
+                    b.Navigation("Recipes");
                 });
 
             modelBuilder.Entity("KitchenCore.Domain.Vendors.Vendor", b =>

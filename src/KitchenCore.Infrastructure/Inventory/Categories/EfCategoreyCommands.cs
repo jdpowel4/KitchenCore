@@ -1,11 +1,10 @@
 using KitchenCore.Application.Inventory.Categories;
 using KitchenCore.Domain.Inventory;
 using KitchenCore.Infrastructure.Persistence;
-using Microsoft.EntityFrameworkCore;
 
 namespace KitchenCore.Infrastructure.Inventory.Categories;
 
-public sealed class EfCategtoryCommands(KitchenCoreDbContext dbContext) : ICategoryCommands
+public sealed class EfCategoryCommands(KitchenCoreDbContext dbContext) : ICategoryCommands
 {
     public async Task<int> CreateAsync(
         string name,

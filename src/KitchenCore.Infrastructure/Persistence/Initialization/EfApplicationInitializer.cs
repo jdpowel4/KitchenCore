@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace KitchenCore.Infrastructure.Persistence.Initialization;
 
-public sealed class EfApplicationInitializer(KitchenCoreDbContext dbContext, ReferenceDataSeeder seeder) : IApplicationInitalizer
+public sealed class EfApplicationInitializer(KitchenCoreDbContext dbContext, ReferenceDataSeeder seeder) : IApplicationInitializer
 {
     public async Task<InitializationResult> InitializeAsync(CancellationToken cancellationToken = default)
     {

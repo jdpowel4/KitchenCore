@@ -1,4 +1,3 @@
-using System.Diagnostics.Contracts;
 using KitchenCore.Domain.Common;
 using KitchenCore.Domain.Purchases;
 using KitchenCore.Domain.Recipes;

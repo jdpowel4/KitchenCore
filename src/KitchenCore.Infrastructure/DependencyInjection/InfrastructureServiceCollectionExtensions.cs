@@ -20,11 +20,11 @@ public static class InfrastructureServiceCollectionExtensions
             options.UseSqlite(connectionString));
 
         services.AddScoped<ReferenceDataSeeder>();
-        services.AddScoped<IApplicationInitalizer, EfApplicationInitializer>();
+        services.AddScoped<IApplicationInitializer, EfApplicationInitializer>();
         services.AddScoped<IUnitQueries, EfUnitQueries>();
         services.AddScoped<ILocationQueries, EfLocationQueries>();
-        services.AddScoped<ICategoreyQueries, EfCategoreyQueries>();
-        services.AddScoped<ICategoryCommands, EfCategtoryCommands>();
+        services.AddScoped<ICategoryQueries, EfCategoryQueries>();
+        services.AddScoped<ICategoryCommands, EfCategoryCommands>();
         
         return services;
     }

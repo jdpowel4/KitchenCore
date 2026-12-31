@@ -2,7 +2,7 @@ using KitchenCore.Domain.Inventory;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace KitchenCore.Infrastructure.Persistence.Configurations.Inventory;
+namespace KitchenCore.Infrastructure.Persistence.Configurations;
 
 public sealed class InventoryItemConfiguration : IEntityTypeConfiguration<InventoryItem>
 {

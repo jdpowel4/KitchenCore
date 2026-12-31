@@ -11,7 +11,7 @@ public sealed class BusinessConfigurations : IEntityTypeConfiguration<Business>
         builder.ToTable("Business", table =>
         {
             table.HasCheckConstraint(
-                "CK_Businesses_SalesTaxRate",
+                "CK_Business_SalesTaxRate",
                 "\"SalesTaxRate\" IS NULL OR (\"SalesTaxRate\" >= 0 AND \"SalesTaxRate\" <= 1)"
             );
         });

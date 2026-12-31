@@ -8,7 +8,18 @@ public sealed class PurchaseConfiguration : IEntityTypeConfiguration<Purchase>
 {
     public void Configure(EntityTypeBuilder<Purchase> builder)
     {
-        builder.ToTable("Purchases");
+        builder.ToTable("Purchases", table =>
+        {
+            table.HasCheckConstraint(
+                "CK_Purchases_SalesTax",
+                "\"SalesTax\" IS NULL OR \"SalesTax\" >= 0");
+            table.HasCheckConstraint(
+                "CK_Purchases_FuelCharge",
+                "\"FuelCharge\" IS NULL OR \"FuelCharge\" >= 0");
+            table.HasCheckConstraint(
+                "CK_Purchases_InvoiceTotal",
+                "\"InvoiceTotal\" >= 0");
+        });
         builder.HasKey(x => x.Id);
         builder.Property(x => x.InvoiceNumber)
             .IsRequired()

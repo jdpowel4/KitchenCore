@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 
 namespace KitchenCore.Cli.Commands;
 
-public sealed class InitCommand(IApplicationInitalizer initializer, ILogger<InitCommand> logger)
+public sealed class InitCommand(IApplicationInitializer initializer, ILogger<InitCommand> logger)
 {
     public async Task ExecuteAsync(CancellationToken cancellationToken = default)
     {

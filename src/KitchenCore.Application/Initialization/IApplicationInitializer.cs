@@ -1,7 +1,7 @@
 
 namespace KitchenCore.Application.Initialization;
 
-public interface IApplicationInitalizer
+public interface IApplicationInitializer
 {
     Task<InitializationResult> InitializeAsync(CancellationToken cancellationToken = default);
 }

@@ -13,12 +13,18 @@ public sealed class Recipe
     public decimal ServingQuantity { get; private set; }
     public int ServingUnitId { get; private set; }
     public bool IsActive { get; private set; }
-    public bool Locked { get; private set; }
+    public bool IsLocked { get; private set; }
     
     public Item Item { get; private set; } = null!;
     public RecipeCategory? Category { get; private set; }
     public Unit YieldUnit { get; private set; } = null!;
     public Unit ServingUnit { get; private set; } = null!;
+
+    private readonly List<RecipeComponent> _components = [];
+    public IReadOnlyCollection<RecipeComponent> Components => _components;
+
+    private readonly List<RecipeTag> _tags = [];
+    public IReadOnlyCollection<RecipeTag> Tags => _tags;
 
     public Recipe(
         Item item,
@@ -46,7 +52,7 @@ public sealed class Recipe
         ServingQuantity = servingQuantity;
         ServingUnitId = servingUnitId;
         IsActive = true;
-        Locked = false;
+        IsLocked = false;
     }
 
     public Recipe()
@@ -54,6 +60,19 @@ public sealed class Recipe
         Description = string.Empty;
     }
 
+    public void AddTag(RecipeTag tag)
+    {
+        ArgumentNullException.ThrowIfNull(tag);
+        if (_tags.Any(x => x.Id == tag.Id))
+            return;
+        _tags.Add(tag);
+    }
+
+    public void RemoveTag(RecipeTag tag)
+    {
+        ArgumentNullException.ThrowIfNull(tag);
+        _tags.Remove(tag);
+    }
     private string? NormalizeOptional(string? value)
     {
         return string.IsNullOrWhiteSpace(value) ? null : value.Trim();
